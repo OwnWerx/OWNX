@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+build/
+artifacts/
+cache/
+out/
+broadcast/
+coverage/
+__pycache__/

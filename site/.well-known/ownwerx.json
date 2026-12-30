@@ -1,0 +1,16 @@
+{
+  "protocol": "OwnWerx",
+  "schemaVersion": "0.1.0",
+  "canonicalOrigin": "https://ownwerx.com",
+  "repository": "https://github.com/OwnWerx/OWNX",
+  "foundingStewards": [
+    "ScienceWerx Inc.",
+    "KNOWDYN"
+  ],
+  "status": "specification",
+  "deployments": [],
+  "schemas": {
+    "manifest": "https://ownwerx.com/spec/ownwerx.schema.json",
+    "procont": "https://ownwerx.com/spec/procont-schema.json"
+  }
+}
