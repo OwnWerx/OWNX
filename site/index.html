@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="OwnWerx is open economic infrastructure for science. Create and independently verify signed, portable scientific contribution receipts without cryptocurrency.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>OwnWerx — Open infrastructure for science</title>
+  <link rel="canonical" href="https://ownwerx.com/">
+  <meta property="og:title" content="OwnWerx — Open infrastructure for science">
+  <meta property="og:description" content="Create and verify signed scientific contribution receipts without cryptocurrency.">
+  <meta property="og:url" content="https://ownwerx.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#receipt">Skip to receipt tools</a>
+<header>
+  <div class="shell nav"><a class="brand" href="./" aria-label="OwnWerx home"><span class="brandmark">O<span></span></span>OwnWerx<span class="brandperiod">.</span></a>
+  <nav aria-label="Main"><a href="#receipt">Receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a><a href="https://github.com/OwnWerx/OWNX">GitHub <span aria-hidden="true">→</span></a></nav></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy"><p class="eyebrow">OPEN PROTOCOL FOR SCIENCE</p>
+        <h1>Make your scientific contribution <em>verifiable.</em></h1>
+        <p class="lead">Create a signed, portable record of authorship, peer review, editorial work, replication, datasets or software. Verify it anywhere. No cryptocurrency required.</p>
+        <a class="button accent" href="#receipt">Create a contribution receipt <span aria-hidden="true">→</span></a>
+        <a class="hero-secondary" href="#verify" data-open="verify">Verify a receipt</a>
+      </div>
+      <div class="hero-visual" aria-label="A contribution receipt connects a research artifact, cryptographic signature and independent verification">
+        <div class="visual-head"><span>PROOF OF CONTRIBUTION</span><span class="visual-mark">＋</span></div>
+        <div class="visual-step"><span class="step-symbol">01</span><div><strong>Research artifact</strong><small>SHA-256 commitment</small></div><span class="step-end" aria-hidden="true">↓</span></div>
+        <div class="visual-step"><span class="step-symbol">02</span><div><strong>Signed statement</strong><small>Portable digital proof</small></div><span class="step-end" aria-hidden="true">↓</span></div>
+        <div class="visual-step verified"><span class="step-symbol">03</span><div><strong>Independent verification</strong><small>Verify the signature locally</small></div><span class="step-end" aria-hidden="true">✓</span></div>
+        <div class="visual-foot"><span>PROCONT</span><span>NO WALLET · NO GAS</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="shell workspace" id="receipt">
+    <div class="section-intro"><div><p class="eyebrow ink">RECEIPT OF CONTRIBUTION</p><h2>Make a record.<br>Keep the proof.</h2></div><p>Files and signing keys remain in your browser. Only share the receipt you choose to export. A valid signature proves a signed claim, not scientific quality or legal ownership.</p></div>
+    <div class="workbench">
+      <div class="tool-header">
+        <div class="tablist" role="tablist" aria-label="Receipt tools">
+          <button id="tab-create" role="tab" aria-selected="true" aria-controls="create" type="button">Create receipt</button>
+          <button id="tab-verify" role="tab" aria-selected="false" aria-controls="verify" tabindex="-1" type="button">Verify or attest</button>
+        </div>
+        <span class="local-status"><span class="status-dot"></span> Local processing</span>
+      </div>
+      <div id="create" role="tabpanel" aria-labelledby="tab-create">
+        <form id="create-form">
+          <div class="form-heading"><h3>Research contribution</h3><p>Choose a local file or enter an existing SHA-256 digest. The file itself is never included in the receipt. Your signing key stays in this browser and is reused for subsequent receipts.</p></div>
+          <div class="field full"><label for="artifact-file">Artifact file <span class="optional">optional</span></label><input type="file" id="artifact-file" aria-describedby="file-note"><small id="file-note">For privacy, choose only material you are authorised to handle. Maximum file size 256 MB.</small></div>
+          <div class="field full"><label for="digest">SHA-256 digest <span class="optional">required</span></label><input id="digest" name="digest" pattern="[a-fA-F0-9]{64}" maxlength="64" required autocomplete="off" spellcheck="false" placeholder="64 hexadecimal characters"><small id="hash-status" aria-live="polite">Selecting a file computes its digest locally.</small></div>
+          <div class="field-grid"><div class="field"><label for="type">Contribution type</label><select id="type" name="type"><option>Authorship</option><option>PeerReview</option><option>Editorial</option><option>Replication</option><option>Dataset</option><option>Software</option><option>Other</option></select></div>
+          <div class="field"><label for="identifier">Public identifier <span class="optional">optional</span></label><input id="identifier" name="identifier" maxlength="512" placeholder="DOI, arXiv ID or release URI" autocomplete="off"></div></div>
+          <div class="field full"><label for="orcid">ORCID iD <span class="optional">optional, self-declared</span></label><input id="orcid" name="orcid" maxlength="40" placeholder="0000-0000-0000-0000" autocomplete="off" spellcheck="false"></div>
+          <div class="field full"><label for="description">Contribution note <span class="optional">optional</span></label><textarea id="description" name="description" maxlength="500" rows="3" placeholder="Describe the contribution without confidential or personal data."></textarea></div>
+          <label class="consent"><input type="checkbox" id="consent" required><span>I am authorised to make this statement, and understand that the exported receipt can reveal the metadata I include.</span></label>
+          <div class="form-actions"><button class="button primary" type="submit" id="create-submit">Sign and create receipt <span aria-hidden="true">→</span></button><span id="create-status" role="status" aria-live="polite"></span></div>
+        </form>
+        <section class="result" id="create-result" hidden aria-live="polite">
+          <div class="result-top"><span class="result-mark">✓</span><div><h3>Receipt created</h3><p id="created-status">Signature verified locally.</p></div></div>
+          <dl id="created-summary" class="receipt-summary"></dl>
+          <p id="key-note" class="small"></p><p class="small">Keep the signed JSON for independent verification; a printed summary is not the portable cryptographic proof.</p>
+          <div class="result-actions"><button class="button primary" type="button" id="download-created">Download JSON</button><button class="button secondary" type="button" id="copy-created">Copy JSON</button><button class="button secondary" type="button" id="print-created">Print summary</button><button class="button linkbutton" type="button" id="open-created">Open in verifier →</button></div>
+        </section>
+      </div>
+      <div id="verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
+        <form id="verify-form">
+          <div class="form-heading"><h3>Check a portable receipt</h3><p>Load the JSON file or paste its contents. Verification takes place on this device.</p></div>
+          <div class="field full"><label for="receipt-file">Receipt file <span class="optional">JSON</span></label><input type="file" id="receipt-file" accept=".json,application/json"></div>
+          <div class="field full"><label for="receipt-json">Receipt JSON</label><textarea id="receipt-json" rows="7" required spellcheck="false" placeholder="Paste the complete receipt JSON"></textarea></div>
+          <details class="policy"><summary>Optional verifier trust policy</summary><p>Enter key IDs you independently trust, one per line. Without this policy, external signatures can be verified but do not establish institutional endorsement.</p><div class="field"><label for="trusted-independent">Independent verifier key IDs</label><textarea id="trusted-independent" rows="2" spellcheck="false"></textarea></div><div class="field"><label for="trusted-institution">Institutional verifier key IDs</label><textarea id="trusted-institution" rows="2" spellcheck="false"></textarea></div><div class="field"><label for="trusted-dispute">Dispute verifier key IDs</label><textarea id="trusted-dispute" rows="2" spellcheck="false"></textarea></div></details>
+          <div class="form-actions"><button class="button primary" type="submit" id="verify-submit">Verify signature <span aria-hidden="true">→</span></button><span id="verify-status" role="status" aria-live="polite"></span></div>
+        </form>
+        <section class="result" id="verify-result" hidden aria-live="polite"><div class="result-top"><span id="verify-mark" class="result-mark">✓</span><div><h3 id="verified-title"></h3><p id="verified-status"></p></div></div><dl id="verified-summary" class="receipt-summary"></dl><div id="proof-list"></div>
+          <div class="result-actions" id="valid-actions" hidden><button class="button secondary" type="button" id="download-verified">Download JSON</button><button class="button secondary" type="button" id="print-verified">Print summary</button></div>
+          <form id="attest-form" hidden class="attest"><h3>Add a signed attestation</h3><p>Use your local signing key to append a distinct proof. Your role is a claim; readers decide whether to trust it.</p><div class="field"><label for="attest-role">Attestation role</label><select id="attest-role"><option value="independent-verifier">Independent verifier</option><option value="institutional-verifier">Institutional verifier</option><option value="disputant">Disputant</option></select></div><label class="consent"><input type="checkbox" id="attest-consent" required><span>I am authorised to make this attestation.</span></label><button class="button primary" type="submit">Sign and append proof</button><span role="status" id="attest-status" aria-live="polite"></span></form>
+        </section>
+      </div>
+      <div class="tool-footer"><span>Proof format: ProCont 0.1 · ES256</span><a href="spec/procont-schema.json">Receipt schema →</a></div>
+    </div>
+  </section>
+  <section class="protocol" id="protocol">
+    <div class="shell"><div class="section-intro"><div><p class="eyebrow ink">THE OPEN PROTOCOL</p><h2>One foundation.<br>Independent applications.</h2></div><p>OwnWerx separates the settlement asset from scientific verification and funding. Builders may develop their own validators, modules and research markets without changing the currency.</p></div>
+    <div class="protocol-grid"><article><span class="layer">SETTLEMENT</span><h3>OWNX</h3><p>Fixed-supply ERC-20 settlement asset. The reference design specifies 100 million units and no privileged token controls.</p></article><article><span class="layer">ATTESTATION</span><h3>ProCont</h3><p>Portable signed claims and independent verification policies. No single gatekeeper decides scientific merit.</p></article><article><span class="layer">APPLICATIONS</span><h3>Research funding</h3><p>Open, modular standards for future research assets, grant mechanisms and markets, subject to individual qualification.</p></article></div>
+    <div class="doc-links"><a href="https://github.com/OwnWerx/OWNX/blob/main/SPEC_CONSTITUTION.md">Protocol constitution →</a><a href="spec/procont-eip712.json">EIP-712 profiles →</a><a href="https://github.com/OwnWerx/OWNX/blob/main/IMPLEMENTATION.md">Public roadmap →</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md">Responsible disclosure →</a></div></div>
+  </section>
+  <section class="shell explorer" id="explorer"><div class="section-intro"><div><p class="eyebrow ink">REFERENCE DISCOVERY</p><h2>Verify the protocol.</h2></div><p>Inspect the versioned manifest. It identifies reference deployment provenance, not exclusive validator authority.</p></div><div class="explorer-panel"><div class="explorer-header"><h3>Canonical manifest</h3><span id="manifest-status" class="manifest-badge" role="status">Loading</span></div><dl id="manifest-details" class="manifest-details"></dl><div id="deployment-list" class="deployment-list"></div><p id="manifest-message" role="status"></p><div class="doc-links"><a href=".well-known/ownwerx.json">View manifest JSON →</a><a href="spec/ownwerx.schema.json">Manifest schema →</a></div></div></section>
+</main>
+<footer><div class="shell footer-inner"><div><a class="brand" href="./"><span class="brandmark">O<span></span></span>OwnWerx<span class="brandperiod">.</span></a><p>Open economic infrastructure for science.</p></div><div><p class="footer-label">Founding stewards</p><strong>ScienceWerx Inc. · KNOWDYN</strong></div><div><a href="https://github.com/OwnWerx/OWNX">Open protocol →</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md">Security →</a></div></div></footer>
+<noscript><p class="noscript">The receipt tools and manifest viewer require JavaScript and a secure browser context.</p></noscript>
+</body>
+</html>

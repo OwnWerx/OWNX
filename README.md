@@ -14,6 +14,6 @@ OwnWerx separates an immutable settlement asset from independently developed pro
 - [Reference discovery manifest](site/.well-known/ownwerx.json)
 - [Responsible disclosure](SECURITY.md)
 
-Canonical domain: https://ownwerx.com. Public website source is in `site/`. The free receipt tool is being developed; the portable receipt engine is available in source form. No token, funded vault, public receipt service, commercial offering or mainnet deployment is represented as live.
+Canonical domain: https://ownwerx.com. Public website source is in `site/`; the `gh-pages` branch contains the static publication package. See [Pages publishing](PAGES.md). The browser receipt tool is implemented in the Pages source, with local signing, export, verification, and attestation. The canonical website requires Pages activation and DNS verification; no token, funded vault, commercial offering or blockchain deployment is represented as live.
 
 Pre-audit contract engineering is conducted in a separate private repository. Only qualified source releases, reproducible build settings, ABIs, bytecode hashes, verified release tags and deployment manifests will be published at release. The protocol's intended code/schema licensing remains MIT or Apache-2.0; the final licence will be applied before qualified reference release.
