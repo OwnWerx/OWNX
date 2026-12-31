@@ -26,45 +26,51 @@
     <button class="menu-button" id="menu-open" aria-label="Open navigation" aria-haspopup="dialog">☰</button>
   </div>
 </header>
-<dialog id="menu" class="drawer menu-drawer" aria-labelledby="menu-title"><div class="drawer-top"><h2 id="menu-title">OwnWerx</h2><button class="close-button" data-close="menu" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation"><a href="#applications">Applications</a><a href="#receipt">Receipt tools</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a><a href="https://github.com/OwnWerx/OWNX">GitHub ↗</a></nav></dialog>
+<dialog id="menu" class="drawer menu-drawer" aria-labelledby="menu-title"><div class="drawer-top"><h2 id="menu-title">OwnWerx</h2><button class="close-button" data-close="menu" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation"><a href="#applications">Applications</a><a href="#receipt">Receipt tools</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a><a href="https://github.com/OwnWerx/OWNX" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></dialog>
 <main>
   <section class="hero">
     <div class="shell hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="signal"></span> IMMUTABLE SCIENCE</p>
-        <h1>Science deserves a <em>permanent economy.</em></h1>
-        <p class="lead">OwnWerx connects verifiable scientific contributions to an open economic protocol. Make discovery durable, recognise the people behind it, and build new ways to fund progress.</p>
-        <div class="hero-actions"><a class="button accent" href="#applications">Explore the possibilities <span aria-hidden="true">↓</span></a><a class="button outline" href="#receipt">Create a receipt <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-note"><span class="signal"></span> Public protocol · Free receipt tools · No wallet required</div>
+        <h1>Science.<br><em>Proven. Valued.</em></h1>
+        <p class="lead">A cryptographic record of discovery. An open economy for scientific progress.</p>
+        <div class="hero-actions"><a class="button accent" href="#applications">See how it works <span aria-hidden="true">↓</span></a><a class="button outline" href="#receipt">Create a receipt <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="signal"></span> Free contribution receipts. No wallet required.</div>
       </div>
-      <div class="hero-visual" aria-label="Official OwnWerx OWNX emblem">
-        <div class="orbital-field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <img src="assets/ownx.webp" alt="OWNX — Immutable Science" width="1000" height="1000" fetchpriority="high">
+      <div class="hero-visual" aria-label="Animated illustration of scientific contributions connecting through proof of contribution to OWNX">
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-grid"></div><div class="orbit-track outer"><span></span><span></span><span></span></div><div class="orbit-track middle"><span></span><span></span></div><div class="orbit-track inner"><span></span></div>
+          <div class="orbit-core"><span class="orbit-omega">Ω</span><strong>OWNX</strong><small>PROOF OF CONTRIBUTION</small></div>
+          <div class="orbit-label orbit-top"><i></i> RESEARCH</div><div class="orbit-label orbit-right"><i></i> VERIFY</div><div class="orbit-label orbit-bottom"><i></i> REWARD</div><div class="orbit-label orbit-left"><i></i> PRESERVE</div>
+        </div>
         <div class="hero-caption"><span>OWNX</span><span>Cryptocurrency Backed by Science</span></div>
       </div>
     </div>
-    <div class="shell hero-strip"><span><b>01</b> Contribution</span><span><b>02</b> Verification</span><span><b>03</b> Durable provenance</span><span><b>04</b> Open economic applications</span></div>
   </section>
   <section class="shell applications" id="applications">
-    <div class="section-intro"><div><p class="eyebrow ink">OWNX IN PRACTICE</p><h2>Three challenges.<br>One open foundation.</h2></div><p>Explore proposed applications of the protocol, from national research capacity to scientific memory and milestone-based funding.</p></div>
+    <div class="section-intro"><div><p class="eyebrow ink">OWNX IN PRACTICE</p><h2>See OwnWerx at work.</h2></div><p>Three worked examples show how research, verification and funding could connect.</p></div>
     <div class="scenario-tabs" role="tablist" aria-label="Use case simulations">
-      <button role="tab" id="scenario-government" aria-selected="true" aria-controls="scenario-panel" type="button" data-scenario="0"><span>01 / PUBLIC POLICY</span><strong>US Government</strong><small>Talent × student debt</small></button>
-      <button role="tab" id="scenario-publishers" aria-selected="false" aria-controls="scenario-panel" tabindex="-1" type="button" data-scenario="1"><span>02 / PUBLISHING</span><strong>Scholarly publishers</strong><small>Resilient scientific records</small></button>
-      <button role="tab" id="scenario-funders" aria-selected="false" aria-controls="scenario-panel" tabindex="-1" type="button" data-scenario="2"><span>03 / FUNDING</span><strong>Science funders</strong><small>Value of incremental progress</small></button>
+      <button role="tab" id="scenario-government" aria-selected="true" aria-controls="scenario-panel" type="button" data-scenario="0"><span>PUBLIC PROGRAMME</span><strong>US Government</strong><small>Research jobs & student debt</small></button>
+      <button role="tab" id="scenario-publishers" aria-selected="false" aria-controls="scenario-panel" tabindex="-1" type="button" data-scenario="1"><span>PUBLISHING</span><strong>Scholarly publishers</strong><small>Resilient scientific records</small></button>
+      <button role="tab" id="scenario-funders" aria-selected="false" aria-controls="scenario-panel" tabindex="-1" type="button" data-scenario="2"><span>FUNDING</span><strong>Science funders</strong><small>Milestone funding</small></button>
     </div>
     <div class="scenario-panel" id="scenario-panel" role="tabpanel" aria-labelledby="scenario-government">
       <div class="scenario-art">
         <div class="art-top"><span class="eyebrow" id="scene-kicker">PUBLIC POLICY</span><span class="scenario-label"><span class="signal"></span> Illustrative scenario</span></div>
-        <canvas id="scenario-canvas" width="780" height="400" aria-hidden="true"></canvas>
+        <div class="story-scene" id="story-scene" aria-live="off">
+          <div class="story-top"><div><span id="story-label" class="story-label"></span><h3 id="story-heading"></h3></div><span class="story-state" id="story-state"></span></div>
+          <div class="story-flow" id="story-flow"></div>
+          <div class="story-ledger" id="story-ledger"></div>
+        </div>
         <div class="art-controls"><button type="button" id="play-scene" aria-label="Play sequence">Play</button><div class="timeline" id="timeline" aria-label="Scenario stages"></div><button id="next-stage" type="button" aria-label="Next stage">Next →</button></div>
       </div>
       <div class="scenario-copy"><p class="eyebrow" id="stage-count">STAGE 01 / 04</p><h3 id="stage-title">A new route from student debt to research careers.</h3><p id="stage-description" aria-live="polite">A proposed public programme connects graduates with paid research assignments.</p><div id="stage-output" class="stage-output"></div><button class="button outline" id="scenario-detail" type="button" aria-haspopup="dialog">Explore the mechanism <span aria-hidden="true">↗</span></button></div>
     </div>
-    <p class="scenario-disclaimer">Illustrative models, not live programmes, partnerships, token markets or guaranteed economic outcomes.</p>
+    <p class="scenario-disclaimer">Examples use fictional people, records and amounts. They illustrate proposed applications, not live programmes or guaranteed outcomes.</p>
   </section>
   <dialog id="detail-drawer" class="drawer" aria-labelledby="drawer-title"><div class="drawer-top"><p class="eyebrow">APPLICATION MECHANISM</p><button class="close-button" data-close="detail-drawer" aria-label="Close details">×</button></div><h2 id="drawer-title"></h2><p id="drawer-intro"></p><div id="drawer-steps"></div><div class="drawer-limit"><h3>What must be established</h3><p id="drawer-limit"></p></div><a class="button accent" href="#receipt" data-close="detail-drawer">Try a contribution receipt ↗</a></dialog>
   <section class="shell workspace" id="receipt">
-    <div class="section-intro"><div><p class="eyebrow ink">RECEIPT OF CONTRIBUTION</p><h2>Make a record.<br>Keep the proof.</h2></div><p>Files and signing keys remain in your browser. Only share the receipt you choose to export. A valid signature proves a signed claim, not scientific quality or legal ownership.</p></div>
+    <div class="section-intro"><div><p class="eyebrow ink">RECEIPT OF CONTRIBUTION</p><h2>A receipt for your research.</h2></div><p>Like a receipt for something you made. Record your work, sign it, and let someone else check it. Your file stays on your device.</p></div>
     <div class="workbench">
       <div class="tool-header">
         <div class="tablist" role="tablist" aria-label="Receipt tools">
@@ -75,30 +81,39 @@
       </div>
       <div id="create" role="tabpanel" aria-labelledby="tab-create">
         <form id="create-form">
-          <div class="form-heading"><h3>Research contribution</h3><p>Choose a local file or enter an existing SHA-256 digest. The file itself is never included in the receipt. Your signing key stays in this browser and is reused for subsequent receipts.</p></div>
-          <div class="field full"><label for="artifact-file">Artifact file <span class="optional">optional</span></label><input type="file" id="artifact-file" aria-describedby="file-note"><small id="file-note">For privacy, choose only material you are authorised to handle. Maximum file size 256 MB.</small></div>
-          <div class="field full"><label for="digest">SHA-256 digest <span class="optional">required</span></label><input id="digest" name="digest" pattern="[a-fA-F0-9]{64}" maxlength="64" required autocomplete="off" spellcheck="false" placeholder="64 hexadecimal characters"><small id="hash-status" aria-live="polite">Selecting a file computes its digest locally.</small></div>
-          <div class="field-grid"><div class="field"><label for="type">Contribution type</label><select id="type" name="type"><option>Authorship</option><option>PeerReview</option><option>Editorial</option><option>Replication</option><option>Dataset</option><option>Software</option><option>Other</option></select></div>
-          <div class="field"><label for="identifier">Public identifier <span class="optional">optional</span></label><input id="identifier" name="identifier" maxlength="512" placeholder="DOI, arXiv ID or release URI" autocomplete="off"></div></div>
-          <div class="field full"><label for="orcid">ORCID iD <span class="optional">optional, self-declared</span></label><input id="orcid" name="orcid" maxlength="40" placeholder="0000-0000-0000-0000" autocomplete="off" spellcheck="false"></div>
-          <div class="field full"><label for="description">Contribution note <span class="optional">optional</span></label><textarea id="description" name="description" maxlength="500" rows="3" placeholder="Describe the contribution without confidential or personal data."></textarea></div>
-          <label class="consent"><input type="checkbox" id="consent" required><span>I am authorised to make this statement, and understand that the exported receipt can reveal the metadata I include.</span></label>
-          <div class="form-actions"><button class="button primary" type="submit" id="create-submit">Sign and create receipt <span aria-hidden="true">→</span></button><span id="create-status" role="status" aria-live="polite"></span></div>
+          <div class="wizard-progress" aria-label="Create receipt steps"><button type="button" data-wstep="0" aria-current="step"><span>1</span> Add work</button><button type="button" data-wstep="1"><span>2</span> Describe</button><button type="button" data-wstep="2"><span>3</span> Sign</button></div>
+          <div class="wizard-layout"><div class="wizard-main">
+            <section class="wizard-step" data-step="0"><div class="form-heading"><h3>What did you make?</h3><p>Pick a file. We create a unique digital fingerprint, without uploading it.</p></div>
+              <div class="drop-zone"><div class="file-symbol" aria-hidden="true">↥</div><label for="artifact-file">Choose your research file</label><input type="file" id="artifact-file" aria-describedby="file-note"><small id="file-note">PDF, data, code or any other file · up to 256 MB</small><button type="button" class="sample-button" id="sample-file">Try with a sample file ↗</button></div>
+              <details class="policy hash-details"><summary>Digital fingerprint (advanced)</summary><div class="field"><label for="digest">SHA-256 fingerprint</label><input id="digest" name="digest" pattern="[a-fA-F0-9]{64}" maxlength="64" required autocomplete="off" spellcheck="false" placeholder="64 hexadecimal characters"></div></details>
+              <p id="hash-status" aria-live="polite" class="wizard-status">Choose a file to begin.</p>
+            </section>
+            <section class="wizard-step" data-step="1" hidden><div class="form-heading"><h3>What was your contribution?</h3><p>Choose the kind of work you did. Add other details if you want.</p></div>
+              <div class="field"><label for="type">Contribution type</label><select id="type" name="type"><option value="Authorship">Wrote a paper</option><option value="PeerReview">Reviewed a paper</option><option value="Editorial">Edited a paper</option><option value="Replication">Repeated an experiment</option><option value="Dataset">Created a dataset</option><option value="Software">Created software</option><option value="Other">Other contribution</option></select></div>
+              <div class="field"><label for="description">Short description <span class="optional">optional</span></label><textarea id="description" name="description" maxlength="500" rows="3" placeholder="What did you contribute? Don't include private information."></textarea></div>
+              <details class="policy"><summary>Add a DOI or ORCID (optional)</summary><div class="field"><label for="identifier">Public identifier</label><input id="identifier" name="identifier" maxlength="512" placeholder="DOI, arXiv ID or release URI" autocomplete="off"></div><div class="field"><label for="orcid">ORCID iD <span class="optional">self-declared</span></label><input id="orcid" name="orcid" maxlength="40" placeholder="0000-0000-0000-0000" autocomplete="off" spellcheck="false"></div></details>
+            </section>
+            <section class="wizard-step" data-step="2" hidden><div class="form-heading"><h3>Check and sign.</h3><p>Your browser creates a digital signature. This proves who signed the statement, not that the work is scientifically correct.</p></div><div class="review-card"><span>YOUR CONTRIBUTION</span><strong id="review-type">—</strong><p id="review-note"></p><small id="review-fingerprint"></small></div>
+              <label class="consent"><input type="checkbox" id="consent" required><span>I have permission to make this claim. Anyone I share the receipt with can see the details I included.</span></label>
+              <div class="form-actions"><button class="button primary" type="submit" id="create-submit">Sign & create receipt →</button><span id="create-status" role="status" aria-live="polite"></span></div>
+            </section>
+            <div class="wizard-navigation"><button class="button secondary" type="button" id="wizard-back" hidden>← Back</button><button class="button accent" type="button" id="wizard-next">Continue →</button></div><p id="wizard-error" role="status" class="error"></p>
+          </div><aside class="wizard-illustration" aria-label="Receipt preview"><div class="receipt-orb"><div class="receipt-paper"><div class="paper-mark" id="preview-mark">+</div><span class="paper-line"></span><span class="paper-line short"></span><span class="paper-line"></span><span class="paper-seal">✓</span></div></div><h3 id="preview-title">A fingerprint, not a file.</h3><p id="preview-copy">Only the fingerprint goes on your receipt. Your research file never leaves this device.</p><div class="mini-steps"><span id="mini-file">File</span><span id="mini-data">Details</span><span id="mini-sign">Signature</span></div></aside></div>
         </form>
         <section class="result" id="create-result" hidden aria-live="polite">
           <div class="result-top"><span class="result-mark">✓</span><div><h3>Receipt created</h3><p id="created-status">Signature verified locally.</p></div></div>
           <dl id="created-summary" class="receipt-summary"></dl>
           <p id="key-note" class="small"></p><p class="small">Keep the signed JSON for independent verification; a printed summary is not the portable cryptographic proof.</p>
-          <div class="result-actions"><button class="button primary" type="button" id="download-created">Download JSON</button><button class="button secondary" type="button" id="copy-created">Copy JSON</button><button class="button secondary" type="button" id="print-created">Print summary</button><button class="button linkbutton" type="button" id="open-created">Open in verifier →</button></div>
+          <div class="result-actions"><button class="button primary" type="button" id="download-created">Download JSON</button><button class="button secondary" type="button" id="copy-created">Copy JSON</button><button class="button secondary" type="button" id="print-created">Print summary</button><button class="button linkbutton" type="button" id="open-created">Open in verifier →</button><button class="button linkbutton" type="button" id="new-receipt">Make another</button></div>
         </section>
       </div>
       <div id="verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
         <form id="verify-form">
-          <div class="form-heading"><h3>Check a portable receipt</h3><p>Load the JSON file or paste its contents. Verification takes place on this device.</p></div>
-          <div class="field full"><label for="receipt-file">Receipt file <span class="optional">JSON</span></label><input type="file" id="receipt-file" accept=".json,application/json"></div>
-          <div class="field full"><label for="receipt-json">Receipt JSON</label><textarea id="receipt-json" rows="7" required spellcheck="false" placeholder="Paste the complete receipt JSON"></textarea></div>
-          <details class="policy"><summary>Optional verifier trust policy</summary><p>Enter key IDs you independently trust, one per line. Without this policy, external signatures can be verified but do not establish institutional endorsement.</p><div class="field"><label for="trusted-independent">Independent verifier key IDs</label><textarea id="trusted-independent" rows="2" spellcheck="false"></textarea></div><div class="field"><label for="trusted-institution">Institutional verifier key IDs</label><textarea id="trusted-institution" rows="2" spellcheck="false"></textarea></div><div class="field"><label for="trusted-dispute">Dispute verifier key IDs</label><textarea id="trusted-dispute" rows="2" spellcheck="false"></textarea></div></details>
-          <div class="form-actions"><button class="button primary" type="submit" id="verify-submit">Verify signature <span aria-hidden="true">→</span></button><span id="verify-status" role="status" aria-live="polite"></span></div>
+          <div class="form-heading"><h3>Is this receipt authentic?</h3><p>Choose a downloaded receipt. We check whether its signature matches and whether anything changed.</p></div>
+          <div class="verify-drop"><div class="file-symbol" aria-hidden="true">✓</div><div class="field"><label for="receipt-file">Choose a receipt file (.json)</label><input type="file" id="receipt-file" accept=".json,application/json"></div></div>
+          <details class="policy" id="paste-receipt"><summary>Or paste receipt text</summary><div class="field"><label for="receipt-json">Receipt JSON</label><textarea id="receipt-json" rows="5" required spellcheck="false" placeholder="Paste the complete receipt JSON"></textarea></div></details>
+          <details class="policy"><summary>Advanced: trusted signer identities</summary><p>Enter key IDs you independently trust, one per line. Without this policy, external signatures can be verified but do not establish institutional endorsement.</p><div class="field"><label for="trusted-independent">Independent verifier key IDs</label><textarea id="trusted-independent" rows="2" spellcheck="false"></textarea></div><div class="field"><label for="trusted-institution">Institutional verifier key IDs</label><textarea id="trusted-institution" rows="2" spellcheck="false"></textarea></div><div class="field"><label for="trusted-dispute">Dispute verifier key IDs</label><textarea id="trusted-dispute" rows="2" spellcheck="false"></textarea></div></details>
+          <div class="form-actions"><button class="button primary" type="submit" id="verify-submit">Check receipt <span aria-hidden="true">→</span></button><span id="verify-status" role="status" aria-live="polite"></span></div>
         </form>
         <section class="result" id="verify-result" hidden aria-live="polite"><div class="result-top"><span id="verify-mark" class="result-mark">✓</span><div><h3 id="verified-title"></h3><p id="verified-status"></p></div></div><dl id="verified-summary" class="receipt-summary"></dl><div id="proof-list"></div>
           <div class="result-actions" id="valid-actions" hidden><button class="button secondary" type="button" id="download-verified">Download JSON</button><button class="button secondary" type="button" id="print-verified">Print summary</button></div>
@@ -118,8 +133,8 @@
 <footer><div class="shell">
   <div class="footer-inner"><div><a class="brand" href="./"><img src="assets/ownwerx.webp" alt="OwnWerx" width="72" height="72"><span>OwnWerx<small>IMMUTABLE SCIENCE</small></span></a><p>Open economic infrastructure for science.</p></div>
   <div><p class="footer-label">Explore</p><a href="#applications">Applications</a><a href="#receipt">Contribution receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Reference discovery</a></div>
-  <div><p class="footer-label">Open resources</p><a href="https://github.com/OwnWerx/OWNX">GitHub ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SPEC_CONSTITUTION.md">Constitution ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md">Security ↗</a></div>
-  <div><p class="footer-label">Founding stewards</p><strong>ScienceWerx Inc.<br>KNOWDYN</strong></div></div>
+  <div><p class="footer-label">Open resources</p><a href="https://github.com/OwnWerx/OWNX" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SPEC_CONSTITUTION.md" target="_blank" rel="noopener noreferrer">Constitution ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security ↗</a></div>
+  <div><p class="footer-label">Founding stewards</p><a class="steward-link" href="https://sciencewerx.org" target="_blank" rel="noopener noreferrer">ScienceWerx Inc. ↗</a><a class="steward-link" href="https://knowdyn.com" target="_blank" rel="noopener noreferrer">KNOWDYN ↗</a></div></div>
   <div class="footer-bottom"><span>OWNX · Backed by Scientific Truth</span><span>Protocol specifications · No token offering</span><a href="#">Back to top ↑</a></div>
 </div></footer>
 <noscript><p class="noscript">The receipt tools and manifest viewer require JavaScript and a secure browser context.</p></noscript>
