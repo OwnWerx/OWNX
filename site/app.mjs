@@ -87,7 +87,7 @@ function renderProofs(result){
 }
 function exportFile(receipt,digest){
   const blob=new Blob([JSON.stringify(receipt,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),a=node("a");
-  a.href=url;a.download="ownwerx-receipt-"+digest.slice(0,16)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  a.href=url;a.download="ownwerx-procont-"+digest.slice(0,16)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $("artifact-file").addEventListener("change",async()=>{
   const generation=++fileGeneration;const file=$("artifact-file").files[0];
@@ -110,13 +110,13 @@ $("create-form").addEventListener("submit",async e=>{
     const receipt=await createReceipt(s,signer);const result=await verifyReceipt(receipt);
     if(!result.valid||!result.subjectSigned)throw Error("Local signature self-check failed.");
     created={receipt,result};fillSummary($("created-summary"),receipt,result);
-    $("key-note").textContent=persistent?"The non-exportable signing key is stored in this browser. Clearing site data loses that identity; exported receipts remain verifiable.":"This browser could not persist the signing key. It is available only in this session; exported receipts remain verifiable.";
-    $("create-result").hidden=false;status("create-status","Receipt created and verified.");$("create-result").scrollIntoView({block:"nearest",behavior:"smooth"});
+    $("key-note").textContent=persistent?"The non-exportable signing key is stored in this browser. Clearing site data loses that identity; exported ProCont records remain verifiable.":"This browser could not persist the signing key. It is available only in this session; exported ProCont records remain verifiable.";
+    $("create-result").hidden=false;status("create-status","Proof of Contribution created and verified.");$("create-result").scrollIntoView({block:"nearest",behavior:"smooth"});
   }catch(e){status("create-status",errorText(e),true);}
   finally{$("create-submit").disabled=false;}
 });
 $("download-created").addEventListener("click",()=>{if(created)exportFile(created.receipt,created.result.statementSha256);});
-$("copy-created").addEventListener("click",async()=>{if(!created)return;try{await navigator.clipboard.writeText(JSON.stringify(created.receipt,null,2));status("create-status","Receipt JSON copied.");}catch{status("create-status","Clipboard unavailable. Use Download JSON.",true);}});
+$("copy-created").addEventListener("click",async()=>{if(!created)return;try{await navigator.clipboard.writeText(JSON.stringify(created.receipt,null,2));status("create-status","ProCont JSON copied.");}catch{status("create-status","Clipboard unavailable. Use Download JSON.",true);}});
 $("print-created").addEventListener("click",()=>{if(created)printReceipt("create");});
 function invalidate(){++verifyGeneration;verified=null;$("verify-result").hidden=true;$("valid-actions").hidden=true;$("attest-form").hidden=true;status("attest-status","");}
 function policyKeys(id){
@@ -128,30 +128,30 @@ function currentPolicy(){return {trustedIndependentKeys:policyKeys("trusted-inde
 function showVerification(receipt,result){
   $("verify-result").hidden=false;$("verify-result").classList.toggle("invalid",!result.valid);
   $("verify-mark").textContent=result.valid?"✓":"×";$("verified-title").textContent=result.valid?"Signed claim verified":"Verification failed";
-  $("verified-status").textContent=result.valid?"Cryptographic verification passed. Lifecycle: "+(labels[result.status]||result.status)+". This does not establish scientific validity.":"A proof, statement or required trust binding could not be verified. The receipt is not accepted by this verifier.";
+  $("verified-status").textContent=result.valid?"Cryptographic verification passed. Lifecycle: "+(labels[result.status]||result.status)+". This does not establish scientific validity.":"A proof, statement or required trust binding could not be verified. This ProCont is not accepted by the verifier.";
   $("verified-summary").replaceChildren();
   if(result.valid)fillSummary($("verified-summary"),receipt,result);
   renderProofs(result);$("valid-actions").hidden=!result.valid;$("attest-form").hidden=!result.valid;
 }
 async function verifyInput(){
-  const generation=++verifyGeneration;verified=null;$("verify-result").hidden=true;status("verify-status","Checking receipt…");$("verify-submit").disabled=true;
+  const generation=++verifyGeneration;verified=null;$("verify-result").hidden=true;status("verify-status","Verifying ProCont…");$("verify-submit").disabled=true;
   try{
     const raw=$("receipt-json").value;
-    if(new TextEncoder().encode(raw).length>MAX_RECEIPT)throw Error("Receipt exceeds 1 MB.");
+    if(new TextEncoder().encode(raw).length>MAX_RECEIPT)throw Error("ProCont exceeds 1 MB.");
     const receipt=JSON.parse(raw);const policy=currentPolicy();const result=await verifyReceipt(receipt,policy);
     if(generation!==verifyGeneration)return;
     if(result.valid)verified={receipt,result};
-    showVerification(receipt,result);status("verify-status",result.valid?"Verification complete.":"Receipt not accepted.",!result.valid);
+    showVerification(receipt,result);status("verify-status",result.valid?"Verification complete.":"ProCont not accepted.",!result.valid);
   }catch(e){if(generation===verifyGeneration)status("verify-status",errorText(e),true);}
   finally{if(generation===verifyGeneration)$("verify-submit").disabled=false;}
 }
-$("receipt-json").addEventListener("input",()=>{invalidate();$("verify-submit").disabled=false;status("verify-status","Receipt changed. Verify again.");});
+$("receipt-json").addEventListener("input",()=>{invalidate();$("verify-submit").disabled=false;status("verify-status","ProCont changed. Verify again.");});
 for(const id of ["trusted-independent","trusted-institution","trusted-dispute"])$(id).addEventListener("input",()=>{invalidate();$("verify-submit").disabled=false;status("verify-status","Trust policy changed. Verify again.");});
 $("receipt-file").addEventListener("change",async()=>{
   invalidate();$("verify-submit").disabled=false;
-  const file=$("receipt-file").files[0];if(!file){status("verify-status","No receipt selected.");return;}
+  const file=$("receipt-file").files[0];if(!file){status("verify-status","No ProCont selected.");return;}
   const generation=verifyGeneration;
-  try{if(file.size>MAX_RECEIPT)throw Error("Receipt exceeds 1 MB.");const raw=await file.text();if(generation!==verifyGeneration)return;$("receipt-json").value=raw;status("verify-status","Receipt loaded.");await verifyInput();}
+  try{if(file.size>MAX_RECEIPT)throw Error("ProCont exceeds 1 MB.");const raw=await file.text();if(generation!==verifyGeneration)return;$("receipt-json").value=raw;status("verify-status","ProCont loaded.");await verifyInput();}
   catch(e){if(generation===verifyGeneration)status("verify-status",errorText(e),true);}
 });
 $("verify-form").addEventListener("submit",e=>{e.preventDefault();verifyInput();});
@@ -165,11 +165,11 @@ $("attest-form").addEventListener("submit",async e=>{
     if(role!=="disputant"&&signer.identity.keyId===snapshot.receipt.statement.subject.keyId)throw Error("An independent or institutional attestation requires a distinct signing identity.");
     if(snapshot.receipt.proofs.some(p=>p.role===role&&p.signer.keyId===signer.identity.keyId))throw Error("This key has already signed this role.");
     const proof=await signProof(snapshot.receipt.statement,signer,role);
-    if(verified!==snapshot)throw Error("Receipt changed while signing; verify it again.");
+    if(verified!==snapshot)throw Error("ProCont changed while signing; verify it again.");
     const receipt=structuredClone(snapshot.receipt);receipt.proofs.push(proof);
-    const result=await verifyReceipt(receipt,currentPolicy());if(verified!==snapshot)throw Error("Receipt or trust policy changed while signing; verify it again.");if(!result.valid)throw Error("The appended receipt failed verification.");
+    const result=await verifyReceipt(receipt,currentPolicy());if(verified!==snapshot)throw Error("ProCont or trust policy changed while signing; verify it again.");if(!result.valid)throw Error("The updated ProCont failed verification.");
     receipt.assessment={status:result.status};$("receipt-json").value=JSON.stringify(receipt,null,2);verified={receipt,result};showVerification(receipt,result);$("attest-consent").checked=false;
-    status("attest-status","Proof appended. Download the updated receipt. Readers independently evaluate trust.");
+    status("attest-status","Proof appended. Download the updated ProCont. Readers independently evaluate trust.");
   }catch(e){status("attest-status",errorText(e),true);}
   finally{button.disabled=false;}
 });
