@@ -16,6 +16,7 @@
   <script type="module" src="app.mjs"></script>
   <script type="module" src="experience.mjs"></script>
   <script type="module" src="launch.mjs"></script>
+  <script type="module" src="universe.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#receipt">Skip to receipt tools</a>
@@ -63,14 +64,18 @@
         <div class="hero-actions"><a class="button accent" href="#applications">See how it works <span aria-hidden="true">↓</span></a><a class="button outline" href="#receipt">Create a receipt <span aria-hidden="true">↗</span></a></div>
         <div class="hero-note"><span class="signal"></span> Free contribution receipts. No wallet required.</div>
       </div>
-      <div class="hero-visual" aria-label="Animated illustration of scientific contributions connecting through proof of contribution to OWNX">
-        <div class="hero-orbit" aria-hidden="true">
-          <div class="orbit-grid"></div><div class="orbit-track outer"><span></span><span></span><span></span></div><div class="orbit-track middle"><span></span><span></span></div><div class="orbit-track inner"><span></span></div>
-          <div class="orbit-core"><span class="orbit-omega">Ω</span><strong>OWNX</strong><small>PROOF OF CONTRIBUTION</small></div>
-          <div class="orbit-label orbit-top"><i></i> RESEARCH</div><div class="orbit-label orbit-right"><i></i> VERIFY</div><div class="orbit-label orbit-bottom"><i></i> REWARD</div><div class="orbit-label orbit-left"><i></i> PRESERVE</div>
+      <figure class="hero-visual universe" id="science-universe" aria-labelledby="universe-title" aria-describedby="universe-description">
+        <div class="universe-stage">
+          <div class="universe-fallback" id="universe-fallback" aria-hidden="true"><span>Researchers &amp; universities</span><span>Publishers &amp; reviewers</span><span>Independent repositories</span><span>Science funders</span><span>Government &amp; industry</span></div>
+          <canvas id="universe-render" aria-hidden="true"></canvas><canvas id="universe-labels" aria-hidden="true"></canvas>
         </div>
-        <div class="hero-caption"><span>OWNX</span><span>Cryptocurrency Backed by Science</span></div>
-      </div>
+        <figcaption class="universe-caption">
+          <div class="universe-caption-top"><span id="universe-title">The scientific economy</span><button type="button" id="universe-motion" class="universe-motion" aria-label="Pause scientific economy animation" hidden><span aria-hidden="true">Ⅱ</span> <span class="universe-motion-text">Pause</span></button></div>
+          <div class="universe-legend"><span><i class="legend-procont"></i> ProCont</span><span><i class="legend-ownx"></i> OWNX</span><span><i class="legend-memory"></i> Scientific memory</span></div>
+          <p id="universe-event" class="universe-event">Research contributions move between independent participants.</p>
+          <p class="universe-note" id="universe-description">Conceptual network visualisation · Not live transactions</p>
+        </figcaption>
+      </figure>
     </div>
   </section>
   <section class="shell applications" id="applications">
