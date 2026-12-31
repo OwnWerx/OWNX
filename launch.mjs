@@ -37,15 +37,41 @@ function update() {
   $("launch-kicker").textContent = seconds ? "GLOBAL TESTNET LAUNCH" : "OWNX TESTNET";
 }
 let timer;
-function open() {
+let initialModal = false;
+const landing = !location.hash;
+if (landing && "scrollRestoration" in history) history.scrollRestoration = "manual";
+function toHero() { if (landing) window.scrollTo({top:0,left:0,behavior:"instant"}); }
+function showSettings(settings) {
+  dialog.dataset.view = settings ? "settings" : "launch";
+  $("privacy-options").hidden = !settings;
+  dialog.setAttribute("aria-labelledby",settings ? "settings-title" : "launch-title");
+  if (settings) dialog.removeAttribute("aria-describedby");
+  else dialog.setAttribute("aria-describedby","launch-date");
+  (settings ? $("privacy-back") : $("privacy-open")).focus({preventScroll:true});
+}
+function open(initial = false) {
   remember.checked = readPreference();
+  initialModal = initial === true;
+  dialog.dataset.view = "launch";
+  $("privacy-options").hidden = true;
+  dialog.setAttribute("aria-labelledby","launch-title");
+  dialog.setAttribute("aria-describedby","launch-date");
+  if(initialModal) toHero();
   update();
   if (!dialog.open) dialog.showModal();
+  $("launch-close").focus({preventScroll:true});
+  if(initialModal) toHero();
   clearInterval(timer);
   timer = setInterval(update, 1000);
 }
-dialog.addEventListener("close",()=>clearInterval(timer));
-$("launch-open").addEventListener("click",open);
+dialog.addEventListener("close",()=>{
+  clearInterval(timer);
+  if(initialModal) { initialModal = false; toHero(); requestAnimationFrame(toHero); }
+});
+$("privacy-open").addEventListener("click",()=>showSettings(true));
+$("privacy-back").addEventListener("click",()=>showSettings(false));
+$("privacy-settings-reject").addEventListener("click",()=>choose(false));
+$("launch-open").addEventListener("click",()=>open(false));
 $("privacy-accept").addEventListener("click",()=>choose(true));
 $("privacy-reject").addEventListener("click",()=>choose(false));
 $("save-privacy").addEventListener("click",()=>choose(remember.checked));
@@ -53,5 +79,7 @@ $("save-privacy").addEventListener("click",()=>choose(remember.checked));
 function dismiss() { try { sessionStorage.setItem(SESSION,"1"); } catch {} dialog.close(); }
 $("launch-close").addEventListener("click",dismiss);
 dialog.addEventListener("cancel",e=>{e.preventDefault();dismiss();});
-$("launch-network").addEventListener("click",dismiss);
-if (!readPreference() && !acknowledged()) open();
+$("launch-network").addEventListener("click",()=>{initialModal=false;dismiss();});
+if (landing) toHero();
+if (!readPreference() && !acknowledged()) open(true);
+window.addEventListener("pageshow",e=>{if(!e.persisted && landing) toHero();});
