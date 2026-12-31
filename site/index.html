@@ -3,42 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="OwnWerx is open economic infrastructure for science. Create and independently verify signed, portable scientific contribution receipts without cryptocurrency.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>OwnWerx — Open infrastructure for science</title>
-  <link rel="canonical" href="https://ownwerx.com/">
+  <title>OwnWerx | Immutable Science</title>
+  <link rel="canonical" href="https://ownwerx.github.io/OWNX/">
   <meta property="og:title" content="OwnWerx — Open infrastructure for science">
   <meta property="og:description" content="Create and verify signed scientific contribution receipts without cryptocurrency.">
-  <meta property="og:url" content="https://ownwerx.com/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://ownwerx.github.io/OWNX/">
+  <link rel="icon" href="assets/ownx.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.mjs"></script>
+  <script type="module" src="experience.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#receipt">Skip to receipt tools</a>
-<header>
-  <div class="shell nav"><a class="brand" href="./" aria-label="OwnWerx home"><span class="brandmark">O<span></span></span>OwnWerx<span class="brandperiod">.</span></a>
-  <nav aria-label="Main"><a href="#receipt">Receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a><a href="https://github.com/OwnWerx/OWNX">GitHub <span aria-hidden="true">→</span></a></nav></div>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="brand" href="./" aria-label="OwnWerx home"><img src="assets/ownwerx.webp" alt="OwnWerx" width="64" height="64"><span>OwnWerx<small>IMMUTABLE SCIENCE</small></span></a>
+    <nav aria-label="Main navigation"><a href="#applications">Applications</a><a href="#receipt">Receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a></nav>
+    <a class="button outline header-cta" href="#receipt">Create receipt <span aria-hidden="true">↗</span></a>
+    <button class="menu-button" id="menu-open" aria-label="Open navigation" aria-haspopup="dialog">☰</button>
+  </div>
 </header>
+<dialog id="menu" class="drawer menu-drawer" aria-labelledby="menu-title"><div class="drawer-top"><h2 id="menu-title">OwnWerx</h2><button class="close-button" data-close="menu" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation"><a href="#applications">Applications</a><a href="#receipt">Receipt tools</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a><a href="https://github.com/OwnWerx/OWNX">GitHub ↗</a></nav></dialog>
 <main>
   <section class="hero">
     <div class="shell hero-grid">
-      <div class="hero-copy"><p class="eyebrow">OPEN PROTOCOL FOR SCIENCE</p>
-        <h1>Make your scientific contribution <em>verifiable.</em></h1>
-        <p class="lead">Create a signed, portable record of authorship, peer review, editorial work, replication, datasets or software. Verify it anywhere. No cryptocurrency required.</p>
-        <a class="button accent" href="#receipt">Create a contribution receipt <span aria-hidden="true">→</span></a>
-        <a class="hero-secondary" href="#verify" data-open="verify">Verify a receipt</a>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal"></span> IMMUTABLE SCIENCE</p>
+        <h1>Science deserves a <em>permanent economy.</em></h1>
+        <p class="lead">OwnWerx connects verifiable scientific contributions to an open economic protocol. Make discovery durable, recognise the people behind it, and build new ways to fund progress.</p>
+        <div class="hero-actions"><a class="button accent" href="#applications">Explore the possibilities <span aria-hidden="true">↓</span></a><a class="button outline" href="#receipt">Create a receipt <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="signal"></span> Public protocol · Free receipt tools · No wallet required</div>
       </div>
-      <div class="hero-visual" aria-label="A contribution receipt connects a research artifact, cryptographic signature and independent verification">
-        <div class="visual-head"><span>PROOF OF CONTRIBUTION</span><span class="visual-mark">＋</span></div>
-        <div class="visual-step"><span class="step-symbol">01</span><div><strong>Research artifact</strong><small>SHA-256 commitment</small></div><span class="step-end" aria-hidden="true">↓</span></div>
-        <div class="visual-step"><span class="step-symbol">02</span><div><strong>Signed statement</strong><small>Portable digital proof</small></div><span class="step-end" aria-hidden="true">↓</span></div>
-        <div class="visual-step verified"><span class="step-symbol">03</span><div><strong>Independent verification</strong><small>Verify the signature locally</small></div><span class="step-end" aria-hidden="true">✓</span></div>
-        <div class="visual-foot"><span>PROCONT</span><span>NO WALLET · NO GAS</span></div>
+      <div class="hero-visual" aria-label="Official OwnWerx OWNX emblem">
+        <div class="orbital-field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <img src="assets/ownx.webp" alt="OWNX — Immutable Science" width="1000" height="1000" fetchpriority="high">
+        <div class="hero-caption"><span>OWNX</span><span>Cryptocurrency Backed by Science</span></div>
       </div>
     </div>
+    <div class="shell hero-strip"><span><b>01</b> Contribution</span><span><b>02</b> Verification</span><span><b>03</b> Durable provenance</span><span><b>04</b> Open economic applications</span></div>
   </section>
+  <section class="shell applications" id="applications">
+    <div class="section-intro"><div><p class="eyebrow ink">OWNX IN PRACTICE</p><h2>Three challenges.<br>One open foundation.</h2></div><p>Explore proposed applications of the protocol, from national research capacity to scientific memory and milestone-based funding.</p></div>
+    <div class="scenario-tabs" role="tablist" aria-label="Use case simulations">
+      <button role="tab" id="scenario-government" aria-selected="true" aria-controls="scenario-panel" type="button" data-scenario="0"><span>01 / PUBLIC POLICY</span><strong>US Government</strong><small>Talent × student debt</small></button>
+      <button role="tab" id="scenario-publishers" aria-selected="false" aria-controls="scenario-panel" tabindex="-1" type="button" data-scenario="1"><span>02 / PUBLISHING</span><strong>Scholarly publishers</strong><small>Resilient scientific records</small></button>
+      <button role="tab" id="scenario-funders" aria-selected="false" aria-controls="scenario-panel" tabindex="-1" type="button" data-scenario="2"><span>03 / FUNDING</span><strong>Science funders</strong><small>Value of incremental progress</small></button>
+    </div>
+    <div class="scenario-panel" id="scenario-panel" role="tabpanel" aria-labelledby="scenario-government">
+      <div class="scenario-art">
+        <div class="art-top"><span class="eyebrow" id="scene-kicker">PUBLIC POLICY</span><span class="scenario-label"><span class="signal"></span> Illustrative scenario</span></div>
+        <canvas id="scenario-canvas" width="780" height="400" aria-hidden="true"></canvas>
+        <div class="art-controls"><button type="button" id="play-scene" aria-label="Play sequence">Play</button><div class="timeline" id="timeline" aria-label="Scenario stages"></div><button id="next-stage" type="button" aria-label="Next stage">Next →</button></div>
+      </div>
+      <div class="scenario-copy"><p class="eyebrow" id="stage-count">STAGE 01 / 04</p><h3 id="stage-title">A new route from student debt to research careers.</h3><p id="stage-description" aria-live="polite">A proposed public programme connects graduates with paid research assignments.</p><div id="stage-output" class="stage-output"></div><button class="button outline" id="scenario-detail" type="button" aria-haspopup="dialog">Explore the mechanism <span aria-hidden="true">↗</span></button></div>
+    </div>
+    <p class="scenario-disclaimer">Illustrative models, not live programmes, partnerships, token markets or guaranteed economic outcomes.</p>
+  </section>
+  <dialog id="detail-drawer" class="drawer" aria-labelledby="drawer-title"><div class="drawer-top"><p class="eyebrow">APPLICATION MECHANISM</p><button class="close-button" data-close="detail-drawer" aria-label="Close details">×</button></div><h2 id="drawer-title"></h2><p id="drawer-intro"></p><div id="drawer-steps"></div><div class="drawer-limit"><h3>What must be established</h3><p id="drawer-limit"></p></div><a class="button accent" href="#receipt" data-close="detail-drawer">Try a contribution receipt ↗</a></dialog>
   <section class="shell workspace" id="receipt">
     <div class="section-intro"><div><p class="eyebrow ink">RECEIPT OF CONTRIBUTION</p><h2>Make a record.<br>Keep the proof.</h2></div><p>Files and signing keys remain in your browser. Only share the receipt you choose to export. A valid signature proves a signed claim, not scientific quality or legal ownership.</p></div>
     <div class="workbench">
@@ -91,7 +115,13 @@
   </section>
   <section class="shell explorer" id="explorer"><div class="section-intro"><div><p class="eyebrow ink">REFERENCE DISCOVERY</p><h2>Verify the protocol.</h2></div><p>Inspect the versioned manifest. It identifies reference deployment provenance, not exclusive validator authority.</p></div><div class="explorer-panel"><div class="explorer-header"><h3>Canonical manifest</h3><span id="manifest-status" class="manifest-badge" role="status">Loading</span></div><dl id="manifest-details" class="manifest-details"></dl><div id="deployment-list" class="deployment-list"></div><p id="manifest-message" role="status"></p><div class="doc-links"><a href=".well-known/ownwerx.json">View manifest JSON →</a><a href="spec/ownwerx.schema.json">Manifest schema →</a></div></div></section>
 </main>
-<footer><div class="shell footer-inner"><div><a class="brand" href="./"><span class="brandmark">O<span></span></span>OwnWerx<span class="brandperiod">.</span></a><p>Open economic infrastructure for science.</p></div><div><p class="footer-label">Founding stewards</p><strong>ScienceWerx Inc. · KNOWDYN</strong></div><div><a href="https://github.com/OwnWerx/OWNX">Open protocol →</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md">Security →</a></div></div></footer>
+<footer><div class="shell">
+  <div class="footer-inner"><div><a class="brand" href="./"><img src="assets/ownwerx.webp" alt="OwnWerx" width="72" height="72"><span>OwnWerx<small>IMMUTABLE SCIENCE</small></span></a><p>Open economic infrastructure for science.</p></div>
+  <div><p class="footer-label">Explore</p><a href="#applications">Applications</a><a href="#receipt">Contribution receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Reference discovery</a></div>
+  <div><p class="footer-label">Open resources</p><a href="https://github.com/OwnWerx/OWNX">GitHub ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SPEC_CONSTITUTION.md">Constitution ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md">Security ↗</a></div>
+  <div><p class="footer-label">Founding stewards</p><strong>ScienceWerx Inc.<br>KNOWDYN</strong></div></div>
+  <div class="footer-bottom"><span>OWNX · Backed by Scientific Truth</span><span>Protocol specifications · No token offering</span><a href="#">Back to top ↑</a></div>
+</div></footer>
 <noscript><p class="noscript">The receipt tools and manifest viewer require JavaScript and a secure browser context.</p></noscript>
 </body>
 </html>
