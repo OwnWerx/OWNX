@@ -22,7 +22,7 @@ if (root) (() => {
   ].map((g,i)=>({...g,i,satellites:Array.from({length:18},(_,j)=>({a:TAU*j/18+between(-.28,.28),r:between(.075,.24),z:between(-.16,.16),speed:between(.065,.15),tilt:between(-.8,.8),size:between(1.7,4.2)}))}));
   // These represent activities, not financial transactions or a live oracle.
   const routes = [
-    {a:0,b:1,k:0,caption:"A researcher shares a signed ProCont receipt with independent reviewers."},
+    {a:0,b:1,k:0,caption:"A researcher shares a signed Proof of Contribution (ProCont) with independent reviewers."},
     {a:1,b:2,k:0,caption:"An attestation and its provenance become part of the scientific record."},
     {a:3,b:0,k:1,caption:"A funded programme may release OWNX against eligible verified work."},
     {a:4,b:0,k:1,caption:"Government and industry commission research through separately funded programmes."},
