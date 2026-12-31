@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="OwnWerx is open economic infrastructure for science. Create and independently verify signed, portable scientific contribution receipts without cryptocurrency.">
+  <meta name="description" content="OwnWerx is open economic infrastructure for science. Create and independently verify signed, portable Proofs of Contribution (ProCont) without cryptocurrency.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>OwnWerx | Immutable Science</title>
   <link rel="canonical" href="https://ownwerx.github.io/OWNX/">
   <meta property="og:title" content="OwnWerx — Open infrastructure for science">
-  <meta property="og:description" content="Create and verify signed scientific contribution receipts without cryptocurrency.">
+  <meta property="og:description" content="Create and verify signed Proofs of Contribution (ProCont) without cryptocurrency.">
   <meta property="og:url" content="https://ownwerx.github.io/OWNX/">
   <link rel="icon" href="assets/ownx.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
@@ -19,16 +19,16 @@
   <script type="module" src="universe.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#receipt">Skip to receipt tools</a>
+<a class="skip" href="#receipt">Skip to Proof of Contribution tools</a>
 <header class="site-header">
   <div class="shell nav">
     <a class="brand" href="./" aria-label="OwnWerx home"><img src="assets/ownwerx.webp" alt="OwnWerx" width="64" height="64"><span>OwnWerx<small>IMMUTABLE SCIENCE</small></span></a>
-    <nav aria-label="Main navigation"><a href="#applications">Applications</a><a href="#receipt">Receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a></nav>
-    <a class="button outline header-cta" href="#receipt">Create receipt <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main navigation"><a href="#applications">Applications</a><a href="#receipt">ProCont</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a></nav>
+    <a class="button outline header-cta" href="#receipt">Create ProCont <span aria-hidden="true">↗</span></a>
     <button class="menu-button" id="menu-open" aria-label="Open navigation" aria-haspopup="dialog">☰</button>
   </div>
 </header>
-<dialog id="menu" class="drawer menu-drawer" aria-labelledby="menu-title"><div class="drawer-top"><h2 id="menu-title">OwnWerx</h2><button class="close-button" data-close="menu" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation"><a href="#applications">Applications</a><a href="#receipt">Receipt tools</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a><a href="https://github.com/OwnWerx/OWNX" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></dialog>
+<dialog id="menu" class="drawer menu-drawer" aria-labelledby="menu-title"><div class="drawer-top"><h2 id="menu-title">OwnWerx</h2><button class="close-button" data-close="menu" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation"><a href="#applications">Applications</a><a href="#receipt">Proof of Contribution</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a><a href="https://github.com/OwnWerx/OWNX" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></dialog>
 <dialog id="launch-dialog" class="launch-dialog" aria-labelledby="launch-title" aria-describedby="launch-date">
   <div class="launch-head"><span class="launch-ident"><span class="signal"></span> OWNWERX / OWNX</span><button type="button" class="close-button" id="launch-close" autofocus aria-label="Close launch notice">×</button></div>
   <section class="launch-main">
@@ -42,13 +42,13 @@
   </section>
   <section class="launch-privacy" aria-labelledby="privacy-title">
     <div class="privacy-heading"><h3 id="privacy-title">Privacy choices</h3><button type="button" class="privacy-link" id="privacy-open">Cookie settings →</button></div>
-    <p>No advertising or analytics cookies. Essential storage supports receipts and your choices. Remember this notice for 30 days only if you opt in.</p>
+    <p>No advertising or analytics cookies. Essential storage supports ProCont and your choices. Remember this notice for 30 days only if you opt in.</p>
     <div class="privacy-actions"><button type="button" class="button outline" id="privacy-reject">Essential only</button><button type="button" class="button outline" id="privacy-accept">Accept &amp; remember</button></div>
   </section>
   <section id="privacy-options" class="launch-settings" aria-labelledby="settings-title" hidden>
     <div class="privacy-heading"><h2 id="settings-title">Cookie &amp; storage settings</h2><button type="button" class="privacy-link" id="privacy-back">← Back</button></div>
     <p>OwnWerx uses no advertising or analytics cookies.</p>
-    <div class="privacy-row"><div><strong>Essential storage</strong><small>Receipt signing keys and your choice for this browser tab.</small></div><span class="privacy-required">Always on</span></div>
+    <div class="privacy-row"><div><strong>Essential storage</strong><small>ProCont signing keys and your choice for this browser tab.</small></div><span class="privacy-required">Always on</span></div>
     <label class="privacy-row"><span><strong>Remember this notice</strong><small>Hide it for 30 days on this device.</small></span><input id="remember-notice" type="checkbox"></label>
     <p class="privacy-note">Optional storage is off unless you consent. Change your choice any time in the footer. Hosting: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement ↗</a>.</p>
     <div class="privacy-actions"><button type="button" class="button outline" id="privacy-settings-reject">Essential only</button><button class="button outline" type="button" id="save-privacy">Save settings</button></div>
@@ -61,8 +61,8 @@
         <p class="eyebrow"><span class="signal"></span> IMMUTABLE SCIENCE</p>
         <h1>Science deserves an <em>immutable economy</em></h1>
         <p class="lead">A cryptographic record of discovery. An open economy for scientific progress.</p>
-        <div class="hero-actions"><a class="button accent" href="#applications">See how it works <span aria-hidden="true">↓</span></a><a class="button outline" href="#receipt">Create a receipt <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-note"><span class="signal"></span> Free contribution receipts. No wallet required.</div>
+        <div class="hero-actions"><a class="button accent" href="#applications">See how it works <span aria-hidden="true">↓</span></a><a class="button outline" href="#receipt">Create ProCont <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="signal"></span> Free Proofs of Contribution. No wallet required.</div>
       </div>
       <figure class="hero-visual universe" id="science-universe" aria-labelledby="universe-title" aria-describedby="universe-description">
         <div class="universe-stage">
@@ -99,20 +99,20 @@
     </div>
     <p class="scenario-disclaimer">Examples use fictional people, records and amounts. They illustrate proposed applications, not live programmes or guaranteed outcomes.</p>
   </section>
-  <dialog id="detail-drawer" class="drawer" aria-labelledby="drawer-title"><div class="drawer-top"><p class="eyebrow">APPLICATION MECHANISM</p><button class="close-button" data-close="detail-drawer" aria-label="Close details">×</button></div><h2 id="drawer-title"></h2><p id="drawer-intro"></p><div id="drawer-steps"></div><div class="drawer-limit"><h3>What must be established</h3><p id="drawer-limit"></p></div><a class="button accent" href="#receipt" data-close="detail-drawer">Try a contribution receipt ↗</a></dialog>
+  <dialog id="detail-drawer" class="drawer" aria-labelledby="drawer-title"><div class="drawer-top"><p class="eyebrow">APPLICATION MECHANISM</p><button class="close-button" data-close="detail-drawer" aria-label="Close details">×</button></div><h2 id="drawer-title"></h2><p id="drawer-intro"></p><div id="drawer-steps"></div><div class="drawer-limit"><h3>What must be established</h3><p id="drawer-limit"></p></div><a class="button accent" href="#receipt" data-close="detail-drawer">Create a Proof of Contribution ↗</a></dialog>
   <section class="shell workspace" id="receipt">
-    <div class="section-intro"><div><p class="eyebrow ink">RECEIPT OF CONTRIBUTION</p><h2>A receipt for your research.</h2></div><p>Like a receipt for something you made. Record your work, sign it, and let someone else check it. Your file stays on your device.</p></div>
+    <div class="section-intro"><div><p class="eyebrow ink">PROCONT</p><h2>Proof of Contribution</h2></div><p>Record your scientific contribution, sign it, and let anyone independently check its authenticity. Your research file stays on your device.</p></div>
     <div class="workbench">
       <div class="tool-header">
-        <div class="tablist" role="tablist" aria-label="Receipt tools">
-          <button id="tab-create" role="tab" aria-selected="true" aria-controls="create" type="button">Create receipt</button>
+        <div class="tablist" role="tablist" aria-label="Proof of Contribution tools">
+          <button id="tab-create" role="tab" aria-selected="true" aria-controls="create" type="button">Create ProCont</button>
           <button id="tab-verify" role="tab" aria-selected="false" aria-controls="verify" tabindex="-1" type="button">Verify or attest</button>
         </div>
         <span class="local-status"><span class="status-dot"></span> Local processing</span>
       </div>
       <div id="create" role="tabpanel" aria-labelledby="tab-create">
         <form id="create-form">
-          <div class="wizard-progress" aria-label="Create receipt steps"><button type="button" data-wstep="0" aria-current="step"><span>1</span> Add work</button><button type="button" data-wstep="1"><span>2</span> Describe</button><button type="button" data-wstep="2"><span>3</span> Sign</button></div>
+          <div class="wizard-progress" aria-label="Create Proof of Contribution steps"><button type="button" data-wstep="0" aria-current="step"><span>1</span> Add work</button><button type="button" data-wstep="1"><span>2</span> Describe</button><button type="button" data-wstep="2"><span>3</span> Sign</button></div>
           <div class="wizard-layout"><div class="wizard-main">
             <section class="wizard-step" data-step="0"><div class="form-heading"><h3>What did you make?</h3><p>Pick a file. We create a unique digital fingerprint, without uploading it.</p></div>
               <div class="drop-zone"><div class="file-symbol" aria-hidden="true">↥</div><label for="artifact-file">Choose your research file</label><input type="file" id="artifact-file" aria-describedby="file-note"><small id="file-note">PDF, data, code or any other file · up to 256 MB</small><button type="button" class="sample-button" id="sample-file">Try with a sample file ↗</button></div>
@@ -125,14 +125,14 @@
               <details class="policy"><summary>Add a DOI or ORCID (optional)</summary><div class="field"><label for="identifier">Public identifier</label><input id="identifier" name="identifier" maxlength="512" placeholder="DOI, arXiv ID or release URI" autocomplete="off"></div><div class="field"><label for="orcid">ORCID iD <span class="optional">self-declared</span></label><input id="orcid" name="orcid" maxlength="40" placeholder="0000-0000-0000-0000" autocomplete="off" spellcheck="false"></div></details>
             </section>
             <section class="wizard-step" data-step="2" hidden><div class="form-heading"><h3>Check and sign.</h3><p>Your browser creates a digital signature. This proves who signed the statement, not that the work is scientifically correct.</p></div><div class="review-card"><span>YOUR CONTRIBUTION</span><strong id="review-type">—</strong><p id="review-note"></p><small id="review-fingerprint"></small></div>
-              <label class="consent"><input type="checkbox" id="consent" required><span>I have permission to make this claim. Anyone I share the receipt with can see the details I included.</span></label>
-              <div class="form-actions"><button class="button primary" type="submit" id="create-submit">Sign & create receipt →</button><span id="create-status" role="status" aria-live="polite"></span></div>
+              <label class="consent"><input type="checkbox" id="consent" required><span>I have permission to make this claim. Anyone I share the ProCont with can see the details I included.</span></label>
+              <div class="form-actions"><button class="button primary" type="submit" id="create-submit">Sign & create ProCont →</button><span id="create-status" role="status" aria-live="polite"></span></div>
             </section>
             <div class="wizard-navigation"><button class="button secondary" type="button" id="wizard-back" hidden>← Back</button><button class="button accent" type="button" id="wizard-next">Continue →</button></div><p id="wizard-error" role="status" class="error"></p>
-          </div><aside class="wizard-illustration" aria-label="Receipt preview"><div class="receipt-orb"><div class="receipt-paper"><div class="paper-mark" id="preview-mark">+</div><span class="paper-line"></span><span class="paper-line short"></span><span class="paper-line"></span><span class="paper-seal">✓</span></div></div><h3 id="preview-title">A fingerprint, not a file.</h3><p id="preview-copy">Only the fingerprint goes on your receipt. Your research file never leaves this device.</p><div class="mini-steps"><span id="mini-file">File</span><span id="mini-data">Details</span><span id="mini-sign">Signature</span></div></aside></div>
+          </div><aside class="wizard-illustration" aria-label="ProCont preview"><div class="receipt-orb"><div class="receipt-paper"><div class="paper-mark" id="preview-mark">+</div><span class="paper-line"></span><span class="paper-line short"></span><span class="paper-line"></span><span class="paper-seal">✓</span></div></div><h3 id="preview-title">A fingerprint, not a file.</h3><p id="preview-copy">Only the fingerprint goes into your ProCont. Your research file never leaves this device.</p><div class="mini-steps"><span id="mini-file">File</span><span id="mini-data">Details</span><span id="mini-sign">Signature</span></div></aside></div>
         </form>
         <section class="result" id="create-result" hidden aria-live="polite">
-          <div class="result-top"><span class="result-mark">✓</span><div><h3>Receipt created</h3><p id="created-status">Signature verified locally.</p></div></div>
+          <div class="result-top"><span class="result-mark">✓</span><div><h3>Proof of Contribution created</h3><p id="created-status">Signature verified locally.</p></div></div>
           <dl id="created-summary" class="receipt-summary"></dl>
           <p id="key-note" class="small"></p><p class="small">Keep the signed JSON for independent verification; a printed summary is not the portable cryptographic proof.</p>
           <div class="result-actions"><button class="button primary" type="button" id="download-created">Download JSON</button><button class="button secondary" type="button" id="copy-created">Copy JSON</button><button class="button secondary" type="button" id="print-created">Print summary</button><button class="button linkbutton" type="button" id="open-created">Open in verifier →</button><button class="button linkbutton" type="button" id="new-receipt">Make another</button></div>
@@ -140,18 +140,18 @@
       </div>
       <div id="verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
         <form id="verify-form">
-          <div class="form-heading"><h3>Is this receipt authentic?</h3><p>Choose a downloaded receipt. We check whether its signature matches and whether anything changed.</p></div>
-          <div class="verify-drop"><div class="file-symbol" aria-hidden="true">✓</div><div class="field"><label for="receipt-file">Choose a receipt file (.json)</label><input type="file" id="receipt-file" accept=".json,application/json"></div></div>
-          <details class="policy" id="paste-receipt"><summary>Or paste receipt text</summary><div class="field"><label for="receipt-json">Receipt JSON</label><textarea id="receipt-json" rows="5" required spellcheck="false" placeholder="Paste the complete receipt JSON"></textarea></div></details>
+          <div class="form-heading"><h3>Is this Proof of Contribution authentic?</h3><p>Choose a downloaded ProCont. We check whether its signature matches and whether anything changed.</p></div>
+          <div class="verify-drop"><div class="file-symbol" aria-hidden="true">✓</div><div class="field"><label for="receipt-file">Choose a ProCont file (.json)</label><input type="file" id="receipt-file" accept=".json,application/json"></div></div>
+          <details class="policy" id="paste-receipt"><summary>Or paste ProCont text</summary><div class="field"><label for="receipt-json">ProCont JSON</label><textarea id="receipt-json" rows="5" required spellcheck="false" placeholder="Paste the complete ProCont JSON"></textarea></div></details>
           <details class="policy"><summary>Advanced: trusted signer identities</summary><p>Enter key IDs you independently trust, one per line. Without this policy, external signatures can be verified but do not establish institutional endorsement.</p><div class="field"><label for="trusted-independent">Independent verifier key IDs</label><textarea id="trusted-independent" rows="2" spellcheck="false"></textarea></div><div class="field"><label for="trusted-institution">Institutional verifier key IDs</label><textarea id="trusted-institution" rows="2" spellcheck="false"></textarea></div><div class="field"><label for="trusted-dispute">Dispute verifier key IDs</label><textarea id="trusted-dispute" rows="2" spellcheck="false"></textarea></div></details>
-          <div class="form-actions"><button class="button primary" type="submit" id="verify-submit">Check receipt <span aria-hidden="true">→</span></button><span id="verify-status" role="status" aria-live="polite"></span></div>
+          <div class="form-actions"><button class="button primary" type="submit" id="verify-submit">Verify ProCont <span aria-hidden="true">→</span></button><span id="verify-status" role="status" aria-live="polite"></span></div>
         </form>
         <section class="result" id="verify-result" hidden aria-live="polite"><div class="result-top"><span id="verify-mark" class="result-mark">✓</span><div><h3 id="verified-title"></h3><p id="verified-status"></p></div></div><dl id="verified-summary" class="receipt-summary"></dl><div id="proof-list"></div>
           <div class="result-actions" id="valid-actions" hidden><button class="button secondary" type="button" id="download-verified">Download JSON</button><button class="button secondary" type="button" id="print-verified">Print summary</button></div>
           <form id="attest-form" hidden class="attest"><h3>Add a signed attestation</h3><p>Use your local signing key to append a distinct proof. Your role is a claim; readers decide whether to trust it.</p><div class="field"><label for="attest-role">Attestation role</label><select id="attest-role"><option value="independent-verifier">Independent verifier</option><option value="institutional-verifier">Institutional verifier</option><option value="disputant">Disputant</option></select></div><label class="consent"><input type="checkbox" id="attest-consent" required><span>I am authorised to make this attestation.</span></label><button class="button primary" type="submit">Sign and append proof</button><span role="status" id="attest-status" aria-live="polite"></span></form>
         </section>
       </div>
-      <div class="tool-footer"><span>Proof format: ProCont 0.1 · ES256</span><a href="spec/procont-schema.json">Receipt schema →</a></div>
+      <div class="tool-footer"><span>Proof format: ProCont 0.1 · ES256</span><a href="spec/procont-schema.json">ProCont schema →</a></div>
     </div>
   </section>
   <section class="protocol" id="protocol">
@@ -163,11 +163,11 @@
 </main>
 <footer><div class="shell">
   <div class="footer-inner"><div><a class="brand" href="./"><img src="assets/ownwerx.webp" alt="OwnWerx" width="72" height="72"><span>OwnWerx<small>IMMUTABLE SCIENCE</small></span></a><p>Open economic infrastructure for science.</p></div>
-  <div><p class="footer-label">Explore</p><a href="#applications">Applications</a><a href="#receipt">Contribution receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Network discovery</a></div>
+  <div><p class="footer-label">Explore</p><a href="#applications">Applications</a><a href="#receipt">Proof of Contribution</a><a href="#protocol">Protocol</a><a href="#explorer">Network discovery</a></div>
   <div><p class="footer-label">Open resources</p><a href="https://github.com/OwnWerx/OWNX" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SPEC_CONSTITUTION.md" target="_blank" rel="noopener noreferrer">Constitution ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security ↗</a></div>
   <div><p class="footer-label">Founding stewards</p><a class="steward-link" href="https://sciencewerx.org" target="_blank" rel="noopener noreferrer">ScienceWerx Inc. ↗</a><a class="steward-link" href="https://knowdyn.com" target="_blank" rel="noopener noreferrer">KNOWDYN ↗</a></div></div>
   <div class="footer-bottom"><span>OWNX · Backed by Scientific Truth</span><span>Open protocol · No token offering</span><button type="button" class="footer-settings" id="launch-open">Launch &amp; cookie settings</button><a href="#">Back to top ↑</a></div>
 </div></footer>
-<noscript><p class="noscript">The receipt tools and manifest viewer require JavaScript and a secure browser context.</p></noscript>
+<noscript><p class="noscript">The Proof of Contribution tools and manifest viewer require JavaScript and a secure browser context.</p></noscript>
 </body>
 </html>
