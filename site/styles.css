@@ -22,3 +22,36 @@ footer{border-top:1px solid var(--line);background:#071121;padding-top:43px}.foo
 @media(max-width:900px){.hero-grid{min-height:0;grid-template-columns:1fr .9fr}.hero h1{font-size:clamp(44px,6.8vw,72px)}.scenario-panel{grid-template-columns:1fr}.scenario-copy{border-left:0}.story-value{font-size:16px}.story-scene{min-height:0}.wizard-layout{grid-template-columns:1fr .7fr}}
 @media(max-width:640px){.hero{padding:34px 0 22px}.hero-grid{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(47px,12vw,67px)}.hero .lead{font-size:16px;max-width:320px}.hero-visual{padding:0}.hero-orbit{width:min(91%,340px)}.orbit-omega{font-size:75px}.orbit-core strong{font-size:22px}.orbit-core small{font-size:7px}.orbit-label{font-size:8px;padding:5px 8px}.hero-caption{font-size:10px}.scenario-art{padding:13px}.story-scene{padding-top:11px}.story-top{padding:10px}.story-top h3{font-size:17px}.story-state{font-size:9px;max-width:94px;padding:4px 6px}.story-label{font-size:9px}.story-flow{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr);margin:13px 0}.story-node{min-height:135px;padding:8px 4px;gap:5px}.story-icon{width:31px;height:31px;font-size:18px}.story-value{font-size:12px}.story-actor,.story-note{font-size:9px}.story-connector{font-size:12px}.ledger-row{font-size:11px;padding:8px}.ledger-row strong{font-size:10px}.wizard-layout{display:flex;flex-direction:column}.wizard-illustration{display:none}.wizard-main{padding:20px 15px}.wizard-progress{padding:11px 8px;gap:4px}.wizard-progress button{font-size:11px;padding:7px 4px;gap:5px}.wizard-progress button span{width:21px;height:21px;font-size:11px}.wizard-step h3{font-size:23px}.workspace .result{margin:12px;padding:15px}.verify-drop{padding:12px;gap:10px}.verify-drop .file-symbol{display:none}}
 @media print{.workspace .result{display:none!important}body.print-create .workspace #create-result,body.print-verify .workspace #verify-result{display:block!important}.wizard-layout,.wizard-progress{display:none!important}.workspace .result{margin:0!important}}
+
+/* Launch notice and device-storage preferences */
+.launch-dialog{width:min(620px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:0;overflow:auto;border:1px solid #385b79;border-radius:20px;background:#0b172a;color:#f5f8fc;box-shadow:0 28px 100px #000a,0 0 46px #29c7ff18;scrollbar-width:thin;scrollbar-color:#355675 #0b172a}
+.launch-dialog::backdrop{background:#020713d9;backdrop-filter:blur(8px)}
+.launch-dialog[open]{animation:launch-in .35s ease-out}
+@keyframes launch-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.launch-head{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #244059;background:#091426}
+.launch-ident{display:flex;align-items:center;gap:9px;color:#a9c5d9;font-size:11px;letter-spacing:.15em;font-weight:700}
+.launch-main{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:26px 28px 22px;background:radial-gradient(ellipse at 50% 0%,#123957 0%,#0b172a 75%)}
+.launch-orbits{position:absolute;inset:0;z-index:-1;pointer-events:none;display:grid;place-items:center;opacity:.34}
+.launch-orbits i{position:absolute;width:450px;aspect-ratio:1;border:1px solid #29c7ff44;border-radius:50%}
+.launch-orbits i:nth-child(2){width:355px;border-style:dashed;animation:launch-spin 42s linear infinite}
+.launch-orbits i:nth-child(3){width:255px}
+.launch-orbits span{font-size:180px;color:#29c7ff15;line-height:1}
+@keyframes launch-spin{to{transform:rotate(360deg)}}
+.launch-announcement h2{font-size:clamp(27px,5vw,42px);line-height:1.05;margin:8px 0 10px;letter-spacing:-.045em}
+.launch-date{font-size:15px;font-weight:700;color:#29c7ff;margin:0}
+.launch-dedication{font-size:13px;line-height:1.5;color:#b9c9da;max-width:435px;margin:10px auto 0}
+.launch-clock{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:9px;max-width:400px;margin:23px auto 12px}
+.launch-clock[hidden]{display:none}.launch-clock>div{border:1px solid #2b5979;border-radius:12px;background:#071321dc;padding:13px 6px 10px;box-shadow:inset 0 0 15px #29c7ff12;display:grid;gap:2px}
+.launch-clock strong{font:700 clamp(29px,7vw,48px)/1.15 Montserrat,system-ui,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#f5f8fc}
+.launch-clock span{font-size:10px;letter-spacing:.13em;color:#9bb9cb;font-weight:700}.launch-clock b{color:#29c7ff;font-size:25px}
+.launch-testnet{font-size:11px;color:#a5b8ce;margin:12px 0 0}.launch-arrived{padding:15px;border:1px solid #345674;border-radius:10px;margin:18px 0 0;color:#c9e6f4;font-size:14px}
+.launch-privacy{padding:20px 24px 23px;border-top:1px solid #2b4057;background:#091423;text-align:left}
+.launch-privacy h3{font-size:17px;margin:0 0 7px}
+.launch-privacy p{font-size:12px;line-height:1.6;color:#b4c5d8;margin:0 0 12px}
+.launch-privacy .policy{margin:0 0 12px;padding:0;border:1px solid #30465c;border-radius:9px}.launch-privacy .policy summary{padding:10px 12px;font-size:13px;color:#d1e9f7}.launch-privacy .policy[open]{padding-bottom:12px}
+.privacy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-top:1px solid #30465c;padding:10px 12px;color:#e8f0f8}
+.privacy-row strong,.privacy-row small{display:block;font-size:12px}.privacy-row small{font-size:11px;color:#b4c5d8;margin-top:4px;line-height:1.5}.privacy-required{color:#29c7ff;white-space:nowrap;font-size:11px}.privacy-row input{width:18px;height:18px;accent-color:#29c7ff;flex:none}
+.launch-privacy .privacy-note{margin:8px 12px 12px}.launch-privacy .policy .button{margin:0 12px}.privacy-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.privacy-actions .button{font-size:12px;justify-content:center;min-height:43px;white-space:normal;text-align:center}
+.footer-settings{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.footer-settings:hover,.footer-settings:focus-visible{color:#29c7ff;text-decoration:underline}
+@media(max-width:500px){.launch-head{padding:10px 16px}.launch-main{padding:19px 16px 17px}.launch-announcement h2{font-size:30px}.launch-dedication{font-size:12px}.launch-clock{gap:5px;margin-top:17px}.launch-privacy{padding:15px 16px}.launch-privacy p{font-size:12px}.privacy-actions .button{padding:9px 7px}.launch-dialog{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.launch-dialog[open],.launch-orbits i{animation:none}}
