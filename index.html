@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.mjs"></script>
   <script type="module" src="experience.mjs"></script>
+  <script type="module" src="launch.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#receipt">Skip to receipt tools</a>
@@ -27,6 +28,29 @@
   </div>
 </header>
 <dialog id="menu" class="drawer menu-drawer" aria-labelledby="menu-title"><div class="drawer-top"><h2 id="menu-title">OwnWerx</h2><button class="close-button" data-close="menu" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation"><a href="#applications">Applications</a><a href="#receipt">Receipt tools</a><a href="#protocol">Protocol</a><a href="#explorer">Explorer</a><a href="https://github.com/OwnWerx/OWNX" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></dialog>
+<dialog id="launch-dialog" class="launch-dialog" aria-labelledby="launch-title" aria-describedby="launch-date">
+  <div class="launch-head"><span class="launch-ident"><span class="signal"></span> OWNWERX / OWNX</span><button type="button" class="close-button" id="launch-close" aria-label="Close launch notice">×</button></div>
+  <section class="launch-main">
+    <div class="launch-orbits" aria-hidden="true"><i></i><i></i><i></i><span>Ω</span></div>
+    <div class="launch-announcement"><p class="eyebrow ink" id="launch-kicker">GLOBAL TESTNET LAUNCH</p><h2 id="launch-title">Science enters a new era.</h2><p class="launch-date" id="launch-date"><time datetime="2027-01-04T12:00:00Z">4 January 2027 · 12:00 GMT</time></p><p class="launch-dedication">On the anniversary of Sir Isaac Newton’s birth, OwnWerx invites the global scientific community to its scheduled testnet launch.</p></div>
+    <div class="launch-clock" id="launch-clock" role="timer" aria-label="Time remaining until scheduled testnet launch">
+      <div><strong id="launch-hours">—</strong><span>HOURS</span></div><b aria-hidden="true">:</b><div><strong id="launch-minutes">—</strong><span>MINUTES</span></div><b aria-hidden="true">:</b><div><strong id="launch-seconds">—</strong><span>SECONDS</span></div>
+    </div>
+    <p class="launch-arrived" id="launch-arrived" hidden role="status">The scheduled launch time has arrived. <a href="#explorer" id="launch-network">Check network availability.</a></p>
+    <p class="launch-testnet">Testnet only · No purchase required · No real monetary value</p>
+  </section>
+  <section class="launch-privacy" aria-labelledby="privacy-title">
+    <h3 id="privacy-title">Your privacy, your choice.</h3>
+    <p>OwnWerx uses no advertising or analytics cookies. Essential browser storage supports locally signed receipts and your privacy choices. You may optionally remember this notice for 30 days on this device.</p>
+    <details id="privacy-options" class="policy"><summary>Cookie &amp; storage settings</summary>
+      <div class="privacy-row"><div><strong>Essential storage</strong><small>Local receipt signing keys when you create a receipt; your choice for this browser tab.</small></div><span class="privacy-required">Always on</span></div>
+      <label class="privacy-row"><span><strong>Remember this notice</strong><small>Hide it on subsequent visits for up to 30 days; stored only on this device.</small></span><input id="remember-notice" type="checkbox"></label>
+      <p class="privacy-note">No optional storage is used unless you choose it. Change or withdraw your preference at any time using the footer. GitHub Pages provides site hosting; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub’s privacy statement</a>.</p>
+      <button class="button outline" type="button" id="save-privacy">Save settings</button>
+    </details>
+    <div class="privacy-actions"><button type="button" class="button outline" id="privacy-reject">Essential only</button><button type="button" class="button outline" id="privacy-accept">Accept &amp; remember</button></div>
+  </section>
+</dialog>
 <main>
   <section class="hero">
     <div class="shell hero-grid">
@@ -125,17 +149,17 @@
   </section>
   <section class="protocol" id="protocol">
     <div class="shell"><div class="section-intro"><div><p class="eyebrow ink">THE OPEN PROTOCOL</p><h2>One foundation.<br>Independent applications.</h2></div><p>OwnWerx separates the settlement asset from scientific verification and funding. Builders may develop their own validators, modules and research markets without changing the currency.</p></div>
-    <div class="protocol-grid"><article><span class="layer">SETTLEMENT</span><h3>OWNX</h3><p>Fixed-supply ERC-20 settlement asset. The reference design specifies 100 million units and no privileged token controls.</p></article><article><span class="layer">ATTESTATION</span><h3>ProCont</h3><p>Portable signed claims and independent verification policies. No single gatekeeper decides scientific merit.</p></article><article><span class="layer">APPLICATIONS</span><h3>Research funding</h3><p>Open, modular standards for future research assets, grant mechanisms and markets, subject to individual qualification.</p></article></div>
-    <div class="doc-links"><a href="https://github.com/OwnWerx/OWNX/blob/main/SPEC_CONSTITUTION.md">Protocol constitution →</a><a href="spec/procont-eip712.json">EIP-712 profiles →</a><a href="https://github.com/OwnWerx/OWNX/blob/main/IMPLEMENTATION.md">Public roadmap →</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md">Responsible disclosure →</a></div></div>
+    <div class="protocol-grid"><article><span class="layer">SETTLEMENT</span><h3>OWNX</h3><p>Fixed-supply ERC-20 settlement asset. Protocol rules set a fixed supply of 100 million units, without privileged token controls.</p></article><article><span class="layer">ATTESTATION</span><h3>ProCont</h3><p>Portable signed claims and independent verification policies. No single gatekeeper decides scientific merit.</p></article><article><span class="layer">APPLICATIONS</span><h3>Research funding</h3><p>Open, modular standards for research assets, grant mechanisms and markets. Individual applications determine their own eligibility and verification rules.</p></article></div>
+    <div class="doc-links"><a href="https://github.com/OwnWerx/OWNX/blob/main/SPEC_CONSTITUTION.md">Protocol constitution →</a><a href="spec/procont-eip712.json">EIP-712 profiles →</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md">Responsible disclosure →</a></div></div>
   </section>
-  <section class="shell explorer" id="explorer"><div class="section-intro"><div><p class="eyebrow ink">REFERENCE DISCOVERY</p><h2>Verify the protocol.</h2></div><p>Inspect the versioned manifest. It identifies reference deployment provenance, not exclusive validator authority.</p></div><div class="explorer-panel"><div class="explorer-header"><h3>Canonical manifest</h3><span id="manifest-status" class="manifest-badge" role="status">Loading</span></div><dl id="manifest-details" class="manifest-details"></dl><div id="deployment-list" class="deployment-list"></div><p id="manifest-message" role="status"></p><div class="doc-links"><a href=".well-known/ownwerx.json">View manifest JSON →</a><a href="spec/ownwerx.schema.json">Manifest schema →</a></div></div></section>
+  <section class="shell explorer" id="explorer"><div class="section-intro"><div><p class="eyebrow ink">NETWORK DISCOVERY</p><h2>Verify the protocol.</h2></div><p>Explore the network manifest, contract addresses and verification records. Independent validators may publish their own registries.</p></div><div class="explorer-panel"><div class="explorer-header"><h3>Network manifest</h3><span id="manifest-status" class="manifest-badge" role="status">Loading</span></div><dl id="manifest-details" class="manifest-details"></dl><div id="deployment-list" class="deployment-list"></div><p id="manifest-message" role="status"></p><div class="doc-links"><a href=".well-known/ownwerx.json">View manifest JSON →</a><a href="spec/ownwerx.schema.json">Manifest schema →</a></div></div></section>
 </main>
 <footer><div class="shell">
   <div class="footer-inner"><div><a class="brand" href="./"><img src="assets/ownwerx.webp" alt="OwnWerx" width="72" height="72"><span>OwnWerx<small>IMMUTABLE SCIENCE</small></span></a><p>Open economic infrastructure for science.</p></div>
-  <div><p class="footer-label">Explore</p><a href="#applications">Applications</a><a href="#receipt">Contribution receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Reference discovery</a></div>
+  <div><p class="footer-label">Explore</p><a href="#applications">Applications</a><a href="#receipt">Contribution receipts</a><a href="#protocol">Protocol</a><a href="#explorer">Network discovery</a></div>
   <div><p class="footer-label">Open resources</p><a href="https://github.com/OwnWerx/OWNX" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SPEC_CONSTITUTION.md" target="_blank" rel="noopener noreferrer">Constitution ↗</a><a href="https://github.com/OwnWerx/OWNX/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security ↗</a></div>
   <div><p class="footer-label">Founding stewards</p><a class="steward-link" href="https://sciencewerx.org" target="_blank" rel="noopener noreferrer">ScienceWerx Inc. ↗</a><a class="steward-link" href="https://knowdyn.com" target="_blank" rel="noopener noreferrer">KNOWDYN ↗</a></div></div>
-  <div class="footer-bottom"><span>OWNX · Backed by Scientific Truth</span><span>Protocol specifications · No token offering</span><a href="#">Back to top ↑</a></div>
+  <div class="footer-bottom"><span>OWNX · Backed by Scientific Truth</span><span>Open protocol · No token offering</span><button type="button" class="footer-settings" id="launch-open">Launch &amp; cookie settings</button><a href="#">Back to top ↑</a></div>
 </div></footer>
 <noscript><p class="noscript">The receipt tools and manifest viewer require JavaScript and a secure browser context.</p></noscript>
 </body>
